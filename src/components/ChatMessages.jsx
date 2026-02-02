@@ -1,0 +1,31 @@
+import { useEffect, useRef } from "react";
+import { ChatMessage } from "./ChatMessage";
+
+const productCost = 10 + 8 * 2;
+console.log(productCost);
+
+function ChatMessages({ chatMessages }) {
+  const chatMessagesRef = useRef(null);
+  useEffect(() => {
+    // console.log("chatMessages updated");
+    const containerElem = chatMessagesRef.current;
+    if (containerElem) {
+      containerElem.scrollTop = containerElem.scrollHeight;
+    }
+  }, [chatMessages]);
+  return (
+    <div className="chat-messages-container" ref={chatMessagesRef}>
+      {chatMessages.map((chatMessage) => {
+        return (
+          <ChatMessage
+            message={chatMessage.message}
+            sender={chatMessage.sender}
+            key={chatMessage.id}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+export default ChatMessages;
